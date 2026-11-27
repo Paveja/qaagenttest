@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f8fafc;
+  --color-foreground: #1e293b;
+  --color-card: #ffffff;
+  --color-card-foreground: #1e293b;
+  --color-primary: #2563eb;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #eaf0ff;
+  --color-secondary: #3b82f6;
+  --color-secondary-foreground: #000000;
+  --color-accent: #ea580c;
+  --color-accent-foreground: #000000;
+  --color-muted: #e9eff8;
+  --color-muted-foreground: #475569;
+  --color-border: #e2e8f0;
+  --color-ring: #2563eb;
+  --color-destructive: #b91c1c;
+  --color-success: #15803d;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #92400e;
+  --color-warning-soft: #fef3c7;
+  --color-ink: #101e36;
+  --color-on-ink: #ffffff;
+  --color-ink-muted: #bccbe0;
+  --color-ink-border: #33445c;
+  --radius-control: 8px;
+  --radius-container: 12px;
+  --shadow-card: 0 8px 32px -16px rgb(30 41 59 / 0.2);
+  --animate-enter: enter 250ms ease-out both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+@theme inline {
+  --font-sans: var(--font-orbit);
+  --font-heading: var(--font-orbit);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #111c2e;
+    --color-foreground: #edf2fa;
+    --color-card: #19283e;
+    --color-card-foreground: #edf2fa;
+    --color-primary: #9bbcff;
+    --color-primary-foreground: #101e36;
+    --color-primary-soft: #233756;
+    --color-secondary: #9bbcff;
+    --color-muted: #24354b;
+    --color-muted-foreground: #b9c8df;
+    --color-border: #35465e;
+    --color-ring: #9bbcff;
+    --color-destructive: #fca5a5;
+    --color-success: #86efac;
+    --color-success-soft: #143b30;
+    --color-warning: #fde68a;
+    --color-warning-soft: #42351c;
+  }
+}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    margin: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

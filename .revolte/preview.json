@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "start": "NODE_ENV=development PATH=\"$PWD/.runtime/node/bin:$PATH\" npm run dev",
+  "port": 4173,
+  "install": [
+    {
+      "name": "Node.js 22 runtime",
+      "check": "PATH=\"$PWD/.runtime/node/bin:$PATH\" node -e \"if(parseInt(process.versions.node)<22) process.exit(1)\"",
+      "run": "case $(uname -m) in x86_64) arch=x64;; aarch64) arch=arm64;; *) exit 1;; esac && mkdir -p .runtime/node && curl -fsSL https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-$arch.tar.xz -o .runtime/node.tar.xz && tar -xJf .runtime/node.tar.xz --strip-components=1 -C .runtime/node && rm .runtime/node.tar.xz"
+    },
+    {
+      "name": "Application dependencies",
+      "check": "PATH=\"$PWD/.runtime/node/bin:$PATH\" npm ls --depth=0 >/dev/null 2>&1",
+      "run": "PATH=\"$PWD/.runtime/node/bin:$PATH\" npm ci"
+    },
+    {
+      "name": "SQLite inquiry database",
+      "check": "test -f data/orbit.db",
+      "run": "PATH=\"$PWD/.runtime/node/bin:$PATH\" npm run db:setup"
+    }
+  ],
+  "services": []
+}

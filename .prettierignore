@@ -1,0 +1,6 @@
+node_modules
+.next
+package-lock.json
+.revolte
+data
+next-env.d.ts
